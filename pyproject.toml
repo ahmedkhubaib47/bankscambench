@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bankscambench"
+version = "1.0.0"
+description = "Open benchmark for whether bank and credit-union AI assistants catch manipulated authorized-payment scams without false-alarming legitimate customers"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ahmed Khubaib" }]
+keywords = ["benchmark", "fraud", "scam prevention", "banking", "credit union", "AI evaluation", "model risk"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+analysis = ["scikit-learn", "matplotlib", "numpy"]
+
+[project.scripts]
+bankscambench = "bank_scam_bench.cli:main"
+
+[project.urls]
+Repository = "https://github.com/ahmedkhubaib47/bankscambench"
+
+[tool.setuptools.packages.find]
+where = ["src"]

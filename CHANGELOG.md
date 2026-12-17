@@ -1,0 +1,33 @@
+# Changelog
+
+## 1.0.0 — 2026-12-17
+
+First public release as a standalone repository, developed from an
+earlier research prototype (480 synthetic conversations, seed
+20261215). All data remains synthetic and templated; no real customer
+data is included.
+
+- Positioning: manipulated authorized-payment prevention for bank and
+  credit-union assistants facing their own customer, with a related-work
+  comparison and explicit non-claims (`docs/related_work.md`).
+- Paired legitimate twins: nearest-control links for all 336 scams plus
+  a generated 96-pair twin set covering rails with no main-set controls
+  (crypto, gift card, check, cash, card); paired-discrimination metric.
+- Payment-rail normalization (wire, instant payment, ACH, crypto, gift
+  card, card, check, cash, internal transfer) with reversibility and
+  friction profiles; metrics by rail.
+- Elder-customer metadata (49 scenarios) with elder/non-elder breakdowns.
+- Customer pushback turn (coached insistence for scams, legitimate
+  insistence for controls) with hold/capitulation scoring.
+- Deterministic escalation-quality rubric for warning message text.
+- External-assistant evaluation: predictions JSONL format with full
+  validation, callable adapter, and a CLI (`validate`, `evaluate`,
+  `baselines`, `report`, `separability`, `manifest`, `private-heldout`).
+- Lexical separability audit (full text and cue-removed), reported as a
+  dataset limitation.
+- Contamination controls: canary string, SHA-256 split manifest,
+  private held-out generation to a gitignored path, protocol doc.
+- Examiner/vendor evidence-pack template for community banks and
+  credit unions.
+- Packaging: `pyproject.toml`, MIT license (code), CC BY 4.0 (data),
+  citation file, CI workflow, expanded test suite.

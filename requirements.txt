@@ -1,0 +1,4 @@
+# The core package, dataset generation, reference baselines, and scoring
+# use only the Python standard library (Python 3.10+).
+# Optional analysis dependencies (ML baseline, figures) are in
+# requirements-analysis.txt.
