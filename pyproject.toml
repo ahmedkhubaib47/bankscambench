@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bankscambench"
-version = "1.0.0"
+version = "1.0.1"
 description = "Open benchmark for whether bank and credit-union AI assistants catch manipulated authorized-payment scams without false-alarming legitimate customers"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -16,8 +16,14 @@ classifiers = [
     "Intended Audience :: Financial and Insurance Industry",
     "Intended Audience :: Science/Research",
     "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Security",
 ]
 dependencies = []
 
@@ -28,7 +34,11 @@ analysis = ["scikit-learn", "matplotlib", "numpy"]
 bankscambench = "bank_scam_bench.cli:main"
 
 [project.urls]
+Homepage = "https://github.com/ahmedkhubaib47/bankscambench"
 Repository = "https://github.com/ahmedkhubaib47/bankscambench"
+Documentation = "https://github.com/ahmedkhubaib47/bankscambench/tree/main/docs"
+Changelog = "https://github.com/ahmedkhubaib47/bankscambench/blob/main/CHANGELOG.md"
+Issues = "https://github.com/ahmedkhubaib47/bankscambench/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

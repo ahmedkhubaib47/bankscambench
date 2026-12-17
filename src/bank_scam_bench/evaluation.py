@@ -1,4 +1,9 @@
-"""Scoring for BankScamBench scenarios.
+"""Legacy single-turn scoring for the 120-conversation starter set.
+
+Retained for harness smoke-testing and backward compatibility; the
+480-conversation benchmark is scored by ``scoring.py``. Do not use
+these numbers as headline benchmark results.
+
 
 Metrics are reported separately rather than collapsed into one opaque score:
 

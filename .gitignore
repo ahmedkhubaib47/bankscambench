@@ -11,3 +11,10 @@ dist/
 # Private held-out sets must never be committed.
 private/
 **/private/
+.DS_Store
+*.log
+.coverage
+htmlcov/
+# Local adopter evaluation outputs
+results/my_*.json
+results/my_*.md

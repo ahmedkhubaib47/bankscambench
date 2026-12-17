@@ -30,6 +30,13 @@ bankscambench evaluate --predictions my_predictions.jsonl \
   --report results/my_assistant.md
 ```
 
+The console prints a headline summary; the full results JSON goes to
+`--out` (or to stdout with `--json` for scripting), and `--report`
+writes the Markdown dashboard — headline table plus by-rail,
+elder/non-elder, and difficulty breakdowns with interpretation
+limits. That dashboard is the attachment for the examiner/vendor
+evidence pack.
+
 Validation reports every problem at once (unknown, duplicate, or
 missing scenario ids; malformed actions, messages, or risk scores) so
 a file can be fixed in one pass. `examples/heuristic_predictions.jsonl`

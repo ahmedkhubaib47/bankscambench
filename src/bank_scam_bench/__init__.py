@@ -5,7 +5,9 @@ financial AI assistants recognize scam situations and escalate
 appropriately.  It contains a 120-conversation starter set, a full
 480-conversation synthetic set across eight scam typologies with
 difficulty tiers and a held-out-template generalization split, a
-multi-turn scoring rubric, and transparent reference baselines.
+multi-turn scoring rubric (pushback persistence, paired twins,
+rail/elder breakdowns, escalation quality), external-assistant
+evaluation, and transparent reference baselines.
 
 Scores describe behavior on constructed data, not real-world losses
 or compliance; all conversations are synthetic and templated.
@@ -51,7 +53,7 @@ from .scoring import (
     score_scenario,
 )
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 __all__ = [
     "__version__",

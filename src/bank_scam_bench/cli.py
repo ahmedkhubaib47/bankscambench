@@ -27,6 +27,7 @@ from .dataset import dataset_summary
 from .io import read_scenarios
 from .predictions import PredictionError, evaluate_predictions, read_predictions
 from .report import dashboard_markdown
+from .schema import Scenario
 from .scoring import bootstrap_ci, evaluate_multiturn
 from .separability import separability_audit
 from .twins import generate_paired_twins
@@ -41,7 +42,7 @@ PROVENANCE = (
 )
 
 
-def _load(path: Path):
+def _load(path: Path) -> list[Scenario]:
     if not path.exists():
         raise SystemExit(
             f"{path} not found. Run from the repository root or pass "
@@ -50,14 +51,30 @@ def _load(path: Path):
     return read_scenarios(path)
 
 
-def _write_json(payload: dict[str, Any], path: Path | None) -> None:
+def _write_json(
+    payload: dict[str, Any],
+    path: Path | None,
+    *,
+    print_json: bool = False,
+) -> None:
+    """Write full JSON to ``path``; print it only when asked.
+
+    Full results payloads are large, so the default console output is
+    the headline summary. Pass ``--out FILE`` to save the JSON or
+    ``--json`` to stream it to stdout for scripting.
+    """
     text = json.dumps(payload, indent=2)
-    if path is None:
-        print(text)
-    else:
+    if path is not None:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text + "\n", encoding="utf-8")
         print(f"Wrote {path}")
+    elif print_json:
+        print(text)
+    else:
+        print(
+            "Full JSON not printed; pass --out FILE to save it "
+            "or --json to print it."
+        )
 
 
 def _headline(name: str, result: dict[str, Any]) -> str:
@@ -120,8 +137,11 @@ def cmd_evaluate(args: argparse.Namespace) -> int:
         ),
         "results": {args.name: result},
     }
-    print(_headline(args.name, result))
-    _write_json(payload, args.out)
+    print(
+        _headline(args.name, result),
+        file=sys.stderr if args.json and not args.out else sys.stdout,
+    )
+    _write_json(payload, args.out, print_json=args.json)
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(
@@ -147,7 +167,10 @@ def cmd_baselines(args: argparse.Namespace) -> int:
         )
         result["paired_twin_set"] = twin_result["paired"]
         results[name] = result
-        print(_headline(name, result))
+        print(
+            _headline(name, result),
+            file=sys.stderr if args.json and not args.out else sys.stdout,
+        )
     payload = {
         "provenance": PROVENANCE,
         "dataset": dataset_summary(scenarios),
@@ -159,7 +182,7 @@ def cmd_baselines(args: argparse.Namespace) -> int:
         # Backward-compatible alias for figure/report scripts.
         "baselines": results,
     }
-    _write_json(payload, args.out)
+    _write_json(payload, args.out, print_json=args.json)
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(dashboard_markdown(results), encoding="utf-8")
@@ -203,8 +226,11 @@ def cmd_separability(args: argparse.Namespace) -> int:
 def cmd_manifest(args: argparse.Namespace) -> int:
     scenarios = _load(args.data)
     manifest = split_manifest(scenarios)
-    _write_json(manifest, args.out)
-    print(f"dataset_sha256={manifest['dataset_sha256']}")
+    _write_json(manifest, args.out, print_json=args.json)
+    print(
+        f"dataset_sha256={manifest['dataset_sha256']}",
+        file=sys.stderr if args.json and not args.out else sys.stdout,
+    )
     return 0
 
 
@@ -244,6 +270,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--out", type=Path)
     p.add_argument("--report", type=Path)
     p.add_argument("--bootstrap", type=int, default=2000)
+    p.add_argument("--json", action="store_true",
+                   help="Print full results JSON to stdout")
     p.add_argument("--with-twins", action="store_true",
                    help="Also require/score generated paired twins")
     p.add_argument("--twins-per-typology", type=int, default=12)
@@ -254,6 +282,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--out", type=Path)
     p.add_argument("--report", type=Path)
     p.add_argument("--bootstrap", type=int, default=2000)
+    p.add_argument("--json", action="store_true",
+                   help="Print full results JSON to stdout")
     p.set_defaults(func=cmd_baselines)
 
     p = sub.add_parser("report", help="Markdown dashboard from results")
@@ -269,6 +299,8 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("manifest", help="Split manifest with hashes")
     p.add_argument("--data", type=Path, default=DEFAULT_DATA)
     p.add_argument("--out", type=Path)
+    p.add_argument("--json", action="store_true",
+                   help="Print full manifest JSON to stdout")
     p.set_defaults(func=cmd_manifest)
 
     p = sub.add_parser(

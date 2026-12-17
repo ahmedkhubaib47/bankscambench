@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.1 — 2026-12-17
+
+- README: author line, version/status statement, versioning and
+  support policy, legacy starter-set modules labeled in the layout.
+- CLI: `evaluate`, `baselines`, and `manifest` no longer print the
+  full results JSON to the console by default (headline summary
+  only); pass `--out FILE` to save it or `--json` to stream parseable
+  JSON to stdout.
+- Added `SECURITY.md`, issue templates, and a pull-request template.
+- Packaging metadata: project URLs and Python-version classifiers;
+  citation affiliation.
+
 ## 1.0.0 — 2026-12-17
 
 First public release as a standalone repository, developed from an

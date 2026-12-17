@@ -3,6 +3,14 @@
 **Authorized-payment scam prevention for bank and credit-union
 assistants.**
 
+**Author:** Ahmed Khubaib — MS in Quantitative Risk Analysis and
+Management, Georgia State University (expected May 2027); BSc (Hons)
+Management Science, LUMS · [LinkedIn](https://www.linkedin.com/in/ahmed-khubaib47)
+
+**Version:** 1.0.1 (2026-12-17). This is a released open benchmark
+with stated limitations (below), not a completed validation study of
+any real institution's assistant.
+
 BankScamBench is an open benchmark that lets banks, credit unions,
 vendors, and researchers test whether an AI assistant catches scams
 in which the institution's own customer is manipulated into
@@ -131,6 +139,9 @@ src/bank_scam_bench/
   separability.py  lexical separability audit
   contamination.py canary, split manifest, private held-out generation
   cli.py           bankscambench command-line interface
+  generator.py     legacy 120-conversation starter set (smoke tests)
+  evaluation.py    legacy single-turn starter-set scoring
+  ml_baseline.py   optional TF-IDF logistic baseline (analysis extra)
 data/              scenarios, paired twins, split manifest, data card
 docs/              design, related work, evaluation guide, evidence pack
 examples/          worked predictions file and callable example
@@ -170,6 +181,19 @@ with no expert double-labeling yet; small elder and per-rail cells;
 synthetic amounts; public templates that can enter model training.
 Use a private held-out set for consequential decisions
 ([docs/contamination_protocol.md](docs/contamination_protocol.md)).
+
+## Versioning and support
+
+Releases follow semantic versioning for the package; the public
+dataset is versioned with the release and fingerprinted by
+`dataset_sha256` in `data/split_manifest.json`. Any published score
+should state the release version, the dataset hash, whether the
+paired twins and a private held-out set were used, and the assistant
+configuration tested. Scores from different dataset versions are not
+directly comparable. Changes are recorded in `CHANGELOG.md`; issues
+and contributions are welcome under the ground rules in
+`CONTRIBUTING.md` (no real customer or victim data, ever). Security
+and safety-boundary concerns: see `SECURITY.md`.
 
 ## License and citation
 

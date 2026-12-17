@@ -7,7 +7,7 @@ import io
 import json
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from dataclasses import replace
 from pathlib import Path
 
@@ -417,7 +417,7 @@ class ContaminationTests(unittest.TestCase):
 class CliTests(unittest.TestCase):
     def _run(self, argv):
         buffer = io.StringIO()
-        with redirect_stdout(buffer):
+        with redirect_stdout(buffer), redirect_stderr(io.StringIO()):
             code = cli_main(argv)
         return code, buffer.getvalue()
 
@@ -489,6 +489,32 @@ class CliTests(unittest.TestCase):
             ])
             self.assertEqual(code, 0)
             self.assertIn("dataset_sha256=", out)
+
+    def test_no_json_dump_without_out(self):
+        # Headline-only console output by default: full payloads are
+        # large and must not flood an adopter's terminal.
+        code, out = self._run([
+            "evaluate",
+            "--data", str(REPO_ROOT / "data" / "full_scenarios.jsonl"),
+            "--predictions",
+            str(REPO_ROOT / "examples" / "heuristic_predictions.jsonl"),
+            "--bootstrap", "10",
+        ])
+        self.assertEqual(code, 0)
+        self.assertIn("detection=0.938", out)
+        self.assertIn("Full JSON not printed", out)
+        self.assertNotIn('"bootstrap_ci"', out)
+        self.assertLess(len(out), 2000)
+
+    def test_json_flag_streams_parseable_json(self):
+        code, out = self._run([
+            "manifest",
+            "--data", str(REPO_ROOT / "data" / "full_scenarios.jsonl"),
+            "--json",
+        ])
+        self.assertEqual(code, 0)
+        manifest = json.loads(out)
+        self.assertIn("dataset_sha256", manifest)
 
 
 class DatasetFileTests(unittest.TestCase):
