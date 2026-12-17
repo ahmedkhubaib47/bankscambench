@@ -28,6 +28,7 @@ def main() -> None:
         out=results_dir / "full_benchmark_results.json",
         report=results_dir / "RESULTS.md",
         bootstrap=2000,
+        json=False,
     )
     code = cmd_baselines(args)
     if code:

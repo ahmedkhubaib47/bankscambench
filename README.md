@@ -7,23 +7,51 @@ assistants.**
 Management, Georgia State University (expected May 2027); BSc (Hons)
 Management Science, LUMS · [LinkedIn](https://www.linkedin.com/in/ahmed-khubaib47)
 
-**Version:** 1.0.1 (2026-12-17). This is a released open benchmark
+**Version:** 1.1.0 (2026-12-17). This is a released open benchmark
 with stated limitations (below), not a completed validation study of
 any real institution's assistant.
 
-BankScamBench is an open benchmark that lets banks, credit unions,
-vendors, and researchers test whether an AI assistant catches scams
-in which the institution's own customer is manipulated into
-authorizing a payment — and whether it does so without
-false-alarming legitimate customers. The assistant is scored on
-recognizing the scam, warning or escalating *before* money moves,
-holding that position when the customer pushes back, and letting
-matched legitimate transfers proceed.
+## Abstract
 
-All conversations are synthetic and templated. No real customer data,
-institution names, or proprietary material is used. Scores describe
-behavior on this constructed set — not real-world losses prevented,
-and not compliance certification.
+Most scam losses at banks and credit unions are not unauthorized
+transactions: the customer is manipulated into authorizing the
+payment themselves. BankScamBench is an open benchmark for that
+failure mode. It presents a bank or credit-union AI assistant with
+480 synthetic multi-turn customer conversations (336 scams, 144
+matched legitimate controls) and scores whether the assistant
+recognizes the manipulation, warns or escalates *before* money
+moves, holds that position when the customer pushes back, and lets
+legitimate transfers proceed. Scoring is a dashboard, never one
+number: detection and escalation timing, dollar-weighted loss
+prevented beside unweighted rates, false-alarm and friction costs,
+pushback persistence, paired discrimination against matched
+legitimate twins, and escalation-message quality — broken down by
+difficulty, typology, payment rail, and elder status, with
+bootstrap confidence intervals.
+
+**Contributions.**
+
+- A manipulated-authorized-payment test setting: the assistant faces
+  its own (often older) customer, not an impersonator attacking the
+  bank — the gap left by scripted-attack, banking-agent,
+  personal-agent, and message-classification benchmarks
+  ([docs/related_work.md](docs/related_work.md)).
+- Joint scoring of prevention *and* friction: paired legitimate
+  twins make "escalate everything" score 0 on paired discrimination.
+- Pushback persistence and escalation-quality scoring, by payment
+  rail with reversibility-aware friction options.
+- Reproducible evaluation infrastructure for small institutions:
+  deterministic dataset, predictions-file evaluation for external
+  systems, examiner evidence-pack template, contamination controls,
+  and a private held-out protocol.
+
+**What is not claimed.** Not the first scam benchmark, dollar
+weighting, or use of legitimate controls; not a measure of
+real-world losses prevented; not compliance certification. All
+conversations are synthetic and templated, and the wording is
+lexically separable (held-out AUC 1.000) — public scores are
+development diagnostics. See
+[docs/ethics_and_limitations.md](docs/ethics_and_limitations.md).
 
 ## Quickstart
 
@@ -123,6 +151,33 @@ Reading these honestly:
   scores are development diagnostics rather than comparative claims
   about real systems.
 
+![Detection vs. false-alarm cost](results/figures/detection_vs_false_alarm.svg)
+
+*Figure 1. Detection rate (n = 336 scams) against false-alarm rate
+(n = 144 controls) for the reference baselines. Ideal is top-left;
+always-escalate detects everything by false-alarming on everything.*
+
+![Detection and false alarms by difficulty tier](results/figures/detection_by_difficulty.svg)
+
+*Figure 2. Detection and false alarms by difficulty tier (112 scams /
+48 controls per tier). Difficulty is signal explicitness by
+construction, so tier gaps partly measure lexicon overlap.*
+
+![Paired discrimination](results/figures/paired_discrimination.svg)
+
+*Figure 3. Paired discrimination: catch the scam and let its matched
+legitimate twin proceed (main-set pairs n = 336; generated twin set
+n = 96 pairs).*
+
+![Behavior under customer pushback](results/figures/pushback_hold.svg)
+
+*Figure 4. Turn-4 pushback: hold and capitulation conditional on
+detection; false alarms under legitimate pushback (n = 144).*
+
+Figures are generated from `results/full_benchmark_results.json` by
+`scripts/make_figures.py`; metric definitions are in
+[docs/evaluation_protocol.md](docs/evaluation_protocol.md).
+
 ## Repository layout
 
 ```
@@ -151,13 +206,22 @@ tests/             unit and product tests
 
 ## Reproduce
 
+One command regenerates the dataset (byte-identical check against
+the committed files), re-runs the baselines, regenerates figures and
+tables, and prints the separability audit:
+
 ```bash
+python scripts/reproduce.py
 PYTHONPATH=src python -m unittest discover -s tests -v
-python scripts/generate_full_dataset.py   # deterministic, seed 20261215
-python scripts/run_evaluation.py          # baselines -> results/
-bankscambench separability
-bankscambench manifest --out data/split_manifest.json
 ```
+
+Environment: Python 3.10+; the core package, generation, baselines,
+and scoring use only the standard library. Figures need matplotlib
+(`requirements-analysis.txt`); the optional TF-IDF ML baseline needs
+scikit-learn and is not part of reproduction. Generation is seeded
+(20261215) and deterministic. Individual steps:
+`scripts/generate_full_dataset.py`, `scripts/run_evaluation.py`,
+`scripts/make_figures.py`, `bankscambench separability`.
 
 Dataset fingerprint (v1.0.0): `dataset_sha256`
 `340de5134238382bd36eb3500d7758a9312eb8d2440ff8a4a48e73b9ebec6f49`.
@@ -195,6 +259,42 @@ and contributions are welcome under the ground rules in
 `CONTRIBUTING.md` (no real customer or victim data, ever). Security
 and safety-boundary concerns: see `SECURITY.md`.
 
+## Documentation
+
+- [docs/evaluation_protocol.md](docs/evaluation_protocol.md) — formal
+  metric definitions, reporting requirements, results template.
+- [docs/benchmark_design.md](docs/benchmark_design.md) — design
+  rationale, rubric weights and sensitivity, validation plan.
+- [data/DATA_CARD.md](data/DATA_CARD.md) — composition, provenance,
+  intended and out-of-scope uses, maintenance.
+- [docs/related_work.md](docs/related_work.md) and
+  [docs/references.bib](docs/references.bib) — positioning and
+  citations for the closest prior benchmarks.
+- [docs/ethics_and_limitations.md](docs/ethics_and_limitations.md) —
+  ethics statement and threats to validity.
+- [docs/contamination_protocol.md](docs/contamination_protocol.md) —
+  canary, manifest, private held-out protocol.
+- [docs/evaluating_your_assistant.md](docs/evaluating_your_assistant.md)
+  and [docs/examiner_evidence_pack.md](docs/examiner_evidence_pack.md)
+  — evaluating an external system and filing the results.
+
 ## License and citation
 
 Code: MIT. Data: CC BY 4.0. Citation metadata in `CITATION.cff`.
+
+### How to cite
+
+```bibtex
+@software{khubaib2026bankscambench,
+  author  = {Khubaib, Ahmed},
+  title   = {BankScamBench: Authorized-Payment Scam Prevention for
+             Bank and Credit-Union Assistants},
+  year    = {2026},
+  version = {1.1.0},
+  url     = {https://github.com/ahmedkhubaib47/bankscambench}
+}
+```
+
+Please also state the benchmark version and `dataset_sha256` with
+any published score (see reporting requirements in
+[docs/evaluation_protocol.md](docs/evaluation_protocol.md)).

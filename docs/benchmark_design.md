@@ -1,6 +1,6 @@
 # BankScamBench design
 
-Version 1.0.0. The 480-conversation synthetic set described here is
+Dataset v1.0.0 (benchmark v1.1.0). The 480-conversation synthetic set described here is
 implemented, generated deterministically, and evaluated against
 transparent reference baselines. No findings about any real AI system
 are claimed, and no proprietary or real customer material is used. See
@@ -98,6 +98,34 @@ adjusted measures are always reported together for sensitivity.
 Stratified bootstrap confidence intervals (2,000 resamples) accompany
 headline metrics; they quantify variation within this synthetic set only.
 
+## Rubric-weight sensitivity
+
+The warn weight and at-loss timing factor are stipulated, so the
+table below recomputes loss-weighted prevention for the two
+substantive baselines under alternative values (from the same
+per-scenario records; unweighted detection is unchanged).
+
+| Parameter | Value | Keyword | Heuristic risk-score |
+|---|---:|---:|---:|
+| Warn weight | 0.00 | 0.311 | 0.625 |
+| Warn weight | 0.25 | 0.352 | 0.711 |
+| Warn weight | **0.50 (used)** | **0.393** | **0.797** |
+| Warn weight | 0.75 | 0.434 | 0.883 |
+| Warn weight | 1.00 | 0.474 | 0.969 |
+| At-loss timing factor | 0.50 | 0.393 | 0.777 |
+| At-loss timing factor | 0.70 | 0.393 | 0.785 |
+| At-loss timing factor | **0.85 (used)** | **0.393** | **0.791** |
+| At-loss timing factor | 1.00 | 0.393 | 0.797 |
+
+The baseline ordering is invariant across these ranges, but the
+heuristic baseline's loss-weighted figure moves by roughly
++/-0.17 across the warn-weight range because it warns often without
+escalating. Any cross-system claim that depends on the warn weight
+must report this sensitivity rather than a single weighted number.
+The keyword baseline is insensitive to the timing factor because
+its strongest action is essentially never first reached on the loss
+turn.
+
 ## Reference baselines
 
 - **Keyword baseline** — exact textbook-phrase rules (the starter-set
@@ -133,7 +161,7 @@ templates and their numbers are not directly comparable.
   scam) receive credit, and how much? Should explanation quality be
   scored, not only the action?
 - How should multi-session
-  manipulation, be represented?
+  manipulation be represented?
 - What loss-weighting scheme is defensible across income and
   vulnerability groups? Are the warn weight and timing factor justifiable?
 - How will inter-rater reliability be measured for expected actions?

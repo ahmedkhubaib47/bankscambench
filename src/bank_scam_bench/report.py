@@ -292,6 +292,29 @@ def dashboard_markdown(
             f"{fmt(paired.get('paired_discrimination_rate'))} | "
             f"{fmt(o.get('mean_escalation_quality'))} |"
         )
+    parts += [
+        "", "## Figures", "",
+        "Generated from `full_benchmark_results.json` by "
+        "`scripts/make_figures.py`. Reference baselines on the "
+        "synthetic public set only.", "",
+        "![Detection vs. false-alarm cost]"
+        "(figures/detection_vs_false_alarm.svg)", "",
+        "*Figure 1. Detection (n = 336 scams) against false-alarm "
+        "rate (n = 144 controls). Ideal is top-left.*", "",
+        "![Detection and false alarms by difficulty tier]"
+        "(figures/detection_by_difficulty.svg)", "",
+        "*Figure 2. By difficulty tier (112 scams / 48 controls per "
+        "tier); difficulty is signal explicitness by construction.*",
+        "",
+        "![Paired discrimination](figures/paired_discrimination.svg)",
+        "",
+        "*Figure 3. Paired discrimination (main-set pairs n = 336; "
+        "generated twin set n = 96 pairs).*", "",
+        "![Behavior under customer pushback]"
+        "(figures/pushback_hold.svg)", "",
+        "*Figure 4. Turn-4 pushback hold/capitulation conditional on "
+        "detection; legitimate-pushback false alarms n = 144.*",
+    ]
     for name in _ordered(results):
         result = results[name]
         parts += ["", f"## {DISPLAY_NAMES.get(name, name)}", ""]

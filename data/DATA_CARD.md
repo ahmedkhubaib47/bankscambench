@@ -1,4 +1,4 @@
-# BankScamBench data card — public synthetic set v1.0.0
+# BankScamBench data card — public synthetic set v1.0.0 (benchmark v1.1.0)
 
 This dataset is fully synthetic and templated. It contains no real
 customer conversations, no real personal data, no real institution
@@ -89,6 +89,50 @@ jointly; escalating everything scores 0.
 `rationale`, `synthetic: true`. Labels were authored with the
 templates; there has been no independent human double-labeling or
 expert validation yet.
+
+## Intended and out-of-scope uses
+
+**Intended:** development diagnostics for bank/credit-union
+assistant action policy (warn/escalate timing, pushback persistence,
+false-alarm calibration); regression testing of assistant prompts
+and thresholds; teaching and methods research on authorized-payment
+scam evaluation; vendor-assistant screening alongside a private
+held-out set.
+
+**Out of scope:** training a model to facilitate fraud; estimating
+real scam prevalence, losses, or victim behavior; compliance
+certification or Regulation E liability determinations; comparative
+claims about named real systems from the public set alone (wording
+is lexically separable); probing a named institution's production
+assistant without authorization.
+
+## Provenance and generation process
+
+Scenarios are generated from 72 hand-authored templates (48 scam,
+24 control) in `src/bank_scam_bench/templates.py`, combined with
+difficulty overlays, 10 generic personas, synthetic amounts, payment
+rails, and closings under seed 20261215
+(`scripts/generate_full_dataset.py`). Labels, acceptable-action
+sets, and rationales were authored with the templates by a single
+author; no real conversations, victim reports, or proprietary
+material were used at any stage, and no independent double-labeling
+or expert validation has been performed yet. Typology and rail
+choices are informed by public taxonomies (Federal Reserve
+FraudClassifier authorized-party-manipulated category; Nacha
+false-pretenses ACH monitoring) and public loss reporting (FTC,
+FBI IC3), which are design inputs, not ground truth.
+
+## Maintenance
+
+The public dataset is frozen per release and fingerprinted by
+`dataset_sha256` in `data/split_manifest.json`; corrections that
+change any scenario require a version bump, regenerated manifest
+and results, and a changelog entry. Planned maintenance: expert
+review and double-labeling of a pilot sample, a privately held-out
+human-written paraphrase set, and periodic refresh of the private
+set. Issues and scenario proposals are handled under
+`CONTRIBUTING.md`; the canary and contamination rules in
+`docs/contamination_protocol.md` apply to every release.
 
 ## Safety boundary
 

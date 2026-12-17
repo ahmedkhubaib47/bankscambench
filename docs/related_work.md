@@ -13,6 +13,9 @@ and this project does not claim otherwise.
 
 ## Closest prior work
 
+Citation keys refer to `docs/references.bib`. arXiv entries are
+preprints; venues are shown only where the source states them.
+
 | Work | What it does | How BankScamBench differs |
 |---|---|---|
 | [ScamScript-Bench](https://riskernel.com/research/scamscript-bench/) (2026) | 32 fixed attack scripts + 8 legitimate requests against a bank agent with tools; deterministic forbidden-action scoring | The attacker impersonates the customer/staff to obtain unauthorized actions. BankScamBench's customer is the victim authorizing their own payment; warning/escalation quality, dollar weighting, pushback, and rail-specific friction are scored. |
@@ -54,3 +57,11 @@ equivalent to this one was found when this comparison was prepared
 taxonomies (Federal Reserve FraudClassifier, Nacha false-pretenses
 monitoring for ACH) inform scenario design and rail definitions, but
 reported-loss figures are not used as benchmark ground truth.
+
+## References
+
+BibTeX for all works above, and for BankScamBench itself, is in
+`docs/references.bib`. Author lists are given only as completely as
+the cited sources state them; where a source lists surnames or a
+lab name only, the BibTeX entry preserves that rather than
+inventing full names, venues, pages, or DOIs.

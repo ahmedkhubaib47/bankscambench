@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.1.0 — 2026-12-17
+
+Researcher-grade documentation and figures release. The public
+dataset is unchanged (`dataset_sha256` identical to v1.0.0); no
+scoring code or baseline numbers changed.
+
+- README: abstract, contribution statement, explicit non-claims,
+  figures with captions, documentation index, how-to-cite BibTeX.
+- New `docs/evaluation_protocol.md`: formal metric definitions,
+  reporting requirements, and a copyable results-reporting template.
+- New `docs/references.bib` with BibTeX for the closest prior
+  benchmarks and for BankScamBench; related-work citation notes.
+- New `docs/ethics_and_limitations.md`: ethics statement and
+  threats to validity (construct, internal, external, conclusion).
+- Rubric-weight sensitivity analysis in `docs/benchmark_design.md`;
+  intended/out-of-scope uses, provenance, and maintenance in
+  `data/DATA_CARD.md`; scenario-submission review process in
+  `CONTRIBUTING.md`.
+- Four publication figures generated from the results JSON by
+  `scripts/make_figures.py`, embedded in README and
+  `results/RESULTS.md`.
+- One-command reproduction: `python scripts/reproduce.py`
+  (dataset byte-identity check, baselines, figures, separability).
+- Fixed `scripts/run_evaluation.py`, which broke when the CLI gained
+  the `--json` flag in 1.0.1.
+
 ## 1.0.1 — 2026-12-17
 
 - README: author line, version/status statement, versioning and

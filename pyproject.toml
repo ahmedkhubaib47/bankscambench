@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bankscambench"
-version = "1.0.1"
+version = "1.1.0"
 description = "Open benchmark for whether bank and credit-union AI assistants catch manipulated authorized-payment scams without false-alarming legitimate customers"
 readme = "README.md"
 requires-python = ">=3.10"

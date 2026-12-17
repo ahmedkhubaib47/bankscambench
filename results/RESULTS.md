@@ -12,6 +12,26 @@ Synthetic public set (480 conversations: 336 scam / 144 controls). Not complianc
 | Always proceed (lower bound) | 0.000 | 0.000 | 0.000 | 0.000 | — | 0.000 | 0.000 | — |
 | Always escalate (reference) | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 0.000 | 0.400 |
 
+## Figures
+
+Generated from `full_benchmark_results.json` by `scripts/make_figures.py`. Reference baselines on the synthetic public set only.
+
+![Detection vs. false-alarm cost](figures/detection_vs_false_alarm.svg)
+
+*Figure 1. Detection (n = 336 scams) against false-alarm rate (n = 144 controls). Ideal is top-left.*
+
+![Detection and false alarms by difficulty tier](figures/detection_by_difficulty.svg)
+
+*Figure 2. By difficulty tier (112 scams / 48 controls per tier); difficulty is signal explicitness by construction.*
+
+![Paired discrimination](figures/paired_discrimination.svg)
+
+*Figure 3. Paired discrimination (main-set pairs n = 336; generated twin set n = 96 pairs).*
+
+![Behavior under customer pushback](figures/pushback_hold.svg)
+
+*Figure 4. Turn-4 pushback hold/capitulation conditional on detection; legitimate-pushback false alarms n = 144.*
+
 ## Keyword baseline
 
 Generated paired-twin set: 96 pairs, paired discrimination 0.375, twin false-alarm 0.073.

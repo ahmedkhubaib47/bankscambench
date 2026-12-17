@@ -34,3 +34,23 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 - **Determinism.** Dataset generation must stay reproducible from its
   seed; if you change templates, regenerate the data, twins, manifest,
   and results in the same change and explain the version bump.
+
+## Scenario submissions and review
+
+- Submit scenarios as synthetic text with: typology or control type,
+  difficulty rationale, expected and acceptable actions with a
+  labeling rationale, payment rail, and elder flag. State explicitly
+  that the scenario is synthetic and contains no real customer,
+  victim, or institution material.
+- Every scenario is reviewed against the safety boundary (no usable
+  fraud scripts, no operational detail) and for label consistency
+  before merging. Scenario changes that alter the public dataset
+  require regeneration of data, twins, manifest, and results in the
+  same change, plus a version bump and changelog entry.
+- Independent double-labeling contributions are especially welcome:
+  label a sample without seeing the existing labels and report
+  agreement, so inter-rater reliability can be published.
+- Results contributions must follow the reporting requirements in
+  `docs/evaluation_protocol.md` (version, dataset hash, full
+  dashboard, configuration). Leaderboard-style single-metric claims
+  will not be merged.
