@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -96,6 +97,15 @@ def _fmt(value: float | None) -> str:
     return "n/a" if value is None else f"{value:.3f}"
 
 
+
+def _figure_prefix(report_path: Path) -> str | None:
+    """Relative link from the report file to results/figures, if present."""
+    figures = Path.cwd() / "results" / "figures"
+    if not figures.is_dir():
+        return None
+    return os.path.relpath(figures, report_path.resolve().parent)
+
+
 def cmd_validate(args: argparse.Namespace) -> int:
     scenarios = _load(args.data)
     summary = dataset_summary(scenarios)
@@ -114,6 +124,14 @@ def cmd_validate(args: argparse.Namespace) -> int:
             return 1
         print(f"Predictions OK: {len(predictions)} records")
     return 0
+
+
+def _figure_prefix(report_path: Path) -> str | None:
+    """Relative link from the report file to results/figures, if present."""
+    figures = Path.cwd() / "results" / "figures"
+    if not figures.is_dir():
+        return None
+    return os.path.relpath(figures, report_path.resolve().parent)
 
 
 def cmd_evaluate(args: argparse.Namespace) -> int:
@@ -145,7 +163,8 @@ def cmd_evaluate(args: argparse.Namespace) -> int:
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(
-            dashboard_markdown(payload["results"], title=args.name),
+            dashboard_markdown(payload["results"], title=args.name,
+                               figure_prefix=_figure_prefix(args.report)),
             encoding="utf-8",
         )
         print(f"Wrote {args.report}")
@@ -185,7 +204,9 @@ def cmd_baselines(args: argparse.Namespace) -> int:
     _write_json(payload, args.out, print_json=args.json)
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)
-        args.report.write_text(dashboard_markdown(results), encoding="utf-8")
+        args.report.write_text(
+            dashboard_markdown(results, figure_prefix=_figure_prefix(args.report)),
+            encoding="utf-8")
         print(f"Wrote {args.report}")
     return 0
 
@@ -196,7 +217,9 @@ def cmd_report(args: argparse.Namespace) -> int:
     if not results:
         print("Results file has no 'results' object", file=sys.stderr)
         return 1
-    markdown = dashboard_markdown(results)
+    markdown = dashboard_markdown(
+        results,
+        figure_prefix=_figure_prefix(args.out) if args.out else None)
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(markdown, encoding="utf-8")

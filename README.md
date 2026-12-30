@@ -5,7 +5,7 @@ assistants.**
 
 **Author:** Ahmed Khubaib — MS in Quantitative Risk Analysis and
 Management, Georgia State University (expected May 2027); BSc (Hons)
-Management Science, LUMS · [LinkedIn](https://www.linkedin.com/in/ahmed-khubaib47)
+Management Science, LUMS · [LinkedIn](https://www.linkedin.com/in/ahmed-khubaib-b9a639258)
 
 **Version:** 1.1.0 (2026-12-17). This is a released open benchmark
 with stated limitations (below), not a completed validation study of
@@ -64,8 +64,8 @@ cd bankscambench
 pip install -e .          # or use PYTHONPATH=src without installing
 
 bankscambench validate --predictions examples/heuristic_predictions.jsonl
-bankscambench baselines --report /tmp/dashboard.md
-bankscambench evaluate --predictions my_predictions.jsonl \
+bankscambench baselines --report results/dashboard.md
+bankscambench evaluate --predictions examples/heuristic_predictions.jsonl \
   --name my_assistant --out results/my_assistant.json \
   --report results/my_assistant.md
 ```

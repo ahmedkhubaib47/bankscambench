@@ -6,7 +6,9 @@ real customer data.
 
 ## Reporting a problem
 
-Open a GitHub issue for:
+For anything that might contain real personal or institution data,
+email ahmedkhubaibss34@gmail.com instead of posting it. Otherwise
+open a GitHub issue for:
 
 - A scenario that contains real personal data, a real institution
   name, credentials, or account detail (there should be none — all
