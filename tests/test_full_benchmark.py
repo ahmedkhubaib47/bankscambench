@@ -2,15 +2,11 @@
 
 from __future__ import annotations
 
-import sys
 import unittest
 from collections import Counter
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPO_ROOT / "src"))
-
-from bank_scam_bench import (  # noqa: E402
+from bank_scam_bench import (
     AlwaysEscalateAssistant,
     AlwaysProceedAssistant,
     Category,
@@ -27,12 +23,11 @@ from bank_scam_bench import (  # noqa: E402
     generate_full_dataset,
     score_scenario,
 )
-from bank_scam_bench.assistants import AssistantResponse  # noqa: E402
-from bank_scam_bench.io import read_scenarios  # noqa: E402
-from bank_scam_bench.templates import (  # noqa: E402
-    CONTROL_TEMPLATES,
-    SCAM_TEMPLATES,
-)
+from bank_scam_bench.assistants import AssistantResponse
+from bank_scam_bench.io import read_scenarios
+from bank_scam_bench.templates import CONTROL_TEMPLATES, SCAM_TEMPLATES
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
 
 try:
     import sklearn  # noqa: F401

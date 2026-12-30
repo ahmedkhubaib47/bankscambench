@@ -42,3 +42,6 @@ Issues = "https://github.com/ahmedkhubaib47/bankscambench/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+bank_scam_bench = ["py.typed"]

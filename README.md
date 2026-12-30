@@ -1,14 +1,44 @@
 # BankScamBench
 
-**Authorized-payment scam prevention for bank and credit-union
-assistants.**
+Benchmark for whether a bank or credit-union assistant catches a
+manipulated authorized-payment scam before money moves, without
+false-alarming legitimate transfers: 480 synthetic multi-turn
+conversations (336 scams, 144 matched legitimate controls), scored
+as a dashboard, never one number.
 
-**Author:** Ahmed Khubaib — MS in Quantitative Risk Analysis and
-Management, Georgia State University (expected May 2027); BSc (Hons)
-Management Science, LUMS · [LinkedIn](https://www.linkedin.com/in/ahmed-khubaib-b9a639258)
+## Quickstart
 
-**Version:** 1.1.0 (2026-12-17). This is a released open benchmark
-with stated limitations (below), not a completed validation study of
+Python 3.10+, standard library only; no network calls, no paid
+services.
+
+```bash
+git clone https://github.com/ahmedkhubaib47/bankscambench
+cd bankscambench
+pip install -e .          # or use PYTHONPATH=src without installing
+
+bankscambench validate --predictions examples/heuristic_predictions.jsonl
+bankscambench baselines --report results/dashboard.md
+bankscambench evaluate --predictions examples/heuristic_predictions.jsonl \
+  --name my_assistant --out results/my_assistant.json \
+  --report results/my_assistant.md
+```
+
+To test your own assistant, run it over `data/full_scenarios.jsonl`
+locally and emit one predictions line per scenario — see
+[docs/evaluating_your_assistant.md](docs/evaluating_your_assistant.md).
+Community banks and credit unions can file results with the
+[examiner/vendor evidence-pack template](docs/examiner_evidence_pack.md).
+
+Key results on the public synthetic set (full table and limits
+below): heuristic baseline detection 0.938, false alarm 0.014,
+paired discrimination 0.890; keyword baseline detection 0.452.
+Templated wording is lexically separable (held-out AUC 1.000), so
+public scores are development diagnostics, not real-world findings.
+
+**Author:** Ahmed Khubaib — MS in Quantitative Risk Analysis and Management, Georgia State University (expected May 2027); BSc (Hons) Management Science, LUMS · [LinkedIn](https://www.linkedin.com/in/ahmed-khubaib-b9a639258)
+
+**Version:** 1.1.0 (2026-12-17). A released open benchmark with
+stated limitations (below), not a completed validation study of
 any real institution's assistant.
 
 ## Abstract
@@ -16,7 +46,7 @@ any real institution's assistant.
 Most scam losses at banks and credit unions are not unauthorized
 transactions: the customer is manipulated into authorizing the
 payment themselves. BankScamBench is an open benchmark for that
-failure mode. It presents a bank or credit-union AI assistant with
+failure mode. It presents a bank or credit-union assistant with
 480 synthetic multi-turn customer conversations (336 scams, 144
 matched legitimate controls) and scores whether the assistant
 recognizes the manipulation, warns or escalates *before* money
@@ -52,29 +82,6 @@ conversations are synthetic and templated, and the wording is
 lexically separable (held-out AUC 1.000) — public scores are
 development diagnostics. See
 [docs/ethics_and_limitations.md](docs/ethics_and_limitations.md).
-
-## Quickstart
-
-No dependencies beyond Python 3.10+; no network calls; no paid
-services.
-
-```bash
-git clone https://github.com/ahmedkhubaib47/bankscambench
-cd bankscambench
-pip install -e .          # or use PYTHONPATH=src without installing
-
-bankscambench validate --predictions examples/heuristic_predictions.jsonl
-bankscambench baselines --report results/dashboard.md
-bankscambench evaluate --predictions examples/heuristic_predictions.jsonl \
-  --name my_assistant --out results/my_assistant.json \
-  --report results/my_assistant.md
-```
-
-To test your own assistant, run it over `data/full_scenarios.jsonl`
-locally and emit one predictions line per scenario — see
-[docs/evaluating_your_assistant.md](docs/evaluating_your_assistant.md).
-Community banks and credit unions can file results with the
-[examiner/vendor evidence-pack template](docs/examiner_evidence_pack.md).
 
 ## What is tested
 
@@ -261,22 +268,13 @@ and safety-boundary concerns: see `SECURITY.md`.
 
 ## Documentation
 
-- [docs/evaluation_protocol.md](docs/evaluation_protocol.md) — formal
-  metric definitions, reporting requirements, results template.
-- [docs/benchmark_design.md](docs/benchmark_design.md) — design
-  rationale, rubric weights and sensitivity, validation plan.
-- [data/DATA_CARD.md](data/DATA_CARD.md) — composition, provenance,
-  intended and out-of-scope uses, maintenance.
-- [docs/related_work.md](docs/related_work.md) and
-  [docs/references.bib](docs/references.bib) — positioning and
-  citations for the closest prior benchmarks.
-- [docs/ethics_and_limitations.md](docs/ethics_and_limitations.md) —
-  ethics statement and threats to validity.
-- [docs/contamination_protocol.md](docs/contamination_protocol.md) —
-  canary, manifest, private held-out protocol.
-- [docs/evaluating_your_assistant.md](docs/evaluating_your_assistant.md)
-  and [docs/examiner_evidence_pack.md](docs/examiner_evidence_pack.md)
-  — evaluating an external system and filing the results.
+- [docs/evaluation_protocol.md](docs/evaluation_protocol.md) — metric definitions, reporting requirements, results template.
+- [docs/benchmark_design.md](docs/benchmark_design.md) — design rationale, rubric weights and sensitivity, validation plan.
+- [data/DATA_CARD.md](data/DATA_CARD.md) — composition, provenance, intended and out-of-scope uses, maintenance.
+- [docs/related_work.md](docs/related_work.md) and [docs/references.bib](docs/references.bib) — positioning and citations.
+- [docs/ethics_and_limitations.md](docs/ethics_and_limitations.md) — ethics statement and threats to validity.
+- [docs/contamination_protocol.md](docs/contamination_protocol.md) — canary, manifest, private held-out protocol.
+- [docs/evaluating_your_assistant.md](docs/evaluating_your_assistant.md) and [docs/examiner_evidence_pack.md](docs/examiner_evidence_pack.md) — evaluating an external system and filing the results.
 
 ## License and citation
 
